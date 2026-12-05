@@ -22,7 +22,7 @@
 // 	Please note that some references to data like pictures or audio, do not automatically
 // 	fall under this licenses. Mostly this is noted in the respective files.
 // 
-// Version: 26.11.26 I
+// Version: 26.12.05
 // End License
 
 
@@ -35,6 +35,7 @@
 #include <Kthura_Save.hpp>
 #include <Kthura_Compiler.hpp>
 #include <Kthura_Perlientje.hpp>
+#include <Kthura_Export_XML.hpp>
 
 #include "../SCI_Script.hpp"
 #include "../SCI_Kthura.hpp"
@@ -704,6 +705,8 @@ static int API_Kthura_ObjByLabel(lua_State*L) {
 			lua_pushinteger(L, LayList.size());
 			return 1;
 		}
+        luaL_error(L,"Unknown todo tag for LayerList (%d)",todo);
+        return 0;
 	}
 	static int API_Kthura_SetAutoRemap(lua_State* L) {
 		auto kth{ GetKthura() };
@@ -954,7 +957,7 @@ static int API_Kthura_ObjByLabel(lua_State*L) {
         return 0;
     }
 
-    enum class AST{Native,Compiled,Perlientje};
+    enum class AST{Native,Compiled,Perlientje,XML};
     static int API_Kthura_Save(lua_State*L) {
         auto T{(AST)luaL_checkinteger(L,1)};
         auto
@@ -963,6 +966,8 @@ static int API_Kthura_ObjByLabel(lua_State*L) {
             Storage{Lunatic_OptString(L,4,"Store")},
             Author{Lunatic_OptString(L,5,"")},
             Notes{Lunatic_OptString(L,6,"")};
+        auto
+            noconfig{Lunatic_OptBoolean(L,7,false)};
         auto km{GetKthura()};
         switch(T) {
         case AST::Native:
@@ -971,7 +976,10 @@ static int API_Kthura_ObjByLabel(lua_State*L) {
             Slyvina::Kthura::Compile(km,File,Prefix);
             break;
         case AST::Perlientje:
-            Slyvina::Kthura::SavePerlientje(km,File);
+            Slyvina::Kthura::SavePerlientje(km,File,noconfig);
+            break;
+        case AST::XML:
+            Slyvina::Kthura::Kthura_Export_XML(km,File);
             break;
         default:
             luaL_error(L,"Unknown Kthura Save Kind: %04d",(int)T);
@@ -979,6 +987,23 @@ static int API_Kthura_ObjByLabel(lua_State*L) {
         }
         return 0;
     }
+
+    static int API_Kthura_CreateLayer(lua_State*L) {
+        auto kthmap{GetKthura()};
+        auto newLay{luaL_checkstring(L,1)};
+        if (kthmap->HasLayer(newLay)) {luaL_error(L,"Trying to create a dupe layer: %s",newLay); return 0; }
+        kthmap->NewLayer(newLay);
+        return 0;
+    }
+
+    static int API_Kthura_HasLayer(lua_State*L) {
+        auto kthmap{GetKthura()};
+        auto chkLay{luaL_checkstring(L,1)};
+        lua_pushboolean(L,kthmap->HasLayer(chkLay));
+        return 1;
+    }
+
+
 
 
 	void Init_API_Kthura() {
@@ -1037,7 +1062,9 @@ static int API_Kthura_ObjByLabel(lua_State*L) {
             { "Font",API_Kthura_Font },
             { "BlockSizes",API_Kthura_BlockSizes },
             { "NextObject",API_Kthura_Next },
-            { "Save", API_Kthura_Save }
+            { "Save", API_Kthura_Save },
+            { "CreateLayer",API_Kthura_CreateLayer },
+            { "HasLayer", API_Kthura_HasLayer }
 		};
 
 		InstallAPI("Kthura", IAPI);

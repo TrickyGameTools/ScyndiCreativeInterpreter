@@ -95,6 +95,7 @@ add_executable(SCI_Run
     ../../../Libs/Kthura/Source/Kthura_Save.cpp
     ../../../Libs/Kthura/Source/Kthura_Perlientje.cpp
     ../../../Libs/Kthura/Source/Kthura_Walk_Dijkstra.cpp
+    ../../../Libs/Kthura/Source/Kthura_Export_XML.cpp
     ../../../Libs/TQSL/Source/TQSA.cpp
     ../../../Libs/TQSL/Source/TQSE.cpp
     ../../../Libs/TQSL/Source/TQSG.cpp

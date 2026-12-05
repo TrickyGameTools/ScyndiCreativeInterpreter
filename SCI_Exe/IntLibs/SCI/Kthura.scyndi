@@ -1,7 +1,7 @@
 // License:
 // 	SCI_Exe/IntLibs/SCI/Kthura.scyndi
 // 	Kthura Link up for Scyndi's Creative Interpreter
-// 	version: 26.11.26 I
+// 	version: 26.12.05
 // 
 // 	Copyright (C) 2023, 2024, 2025, 2026 Jeroen P. Broks
 // 
@@ -259,6 +259,14 @@ Const Delegate HideByLabel = Lua.Kthura.HideByLabel
 Const Delegate ShowByLabel = Lua.Kthura.ShowByLabel
 Const Delegate HideButLabel = Lua.Kthura.HideButLabel
 Const Delegate ShowButLabel = Lua.Kthura.ShowButLabel
+
+//Const Delegate CreateLayer = Lua.Kthura.CreateLayer
+Void NewLayer(String L)
+	MyKthura.CreateLayer(L)
+	MyKthura.GetLayers(0)
+End
+Link CreateLayer = NewLayer
+Const Delegate HasLayer = Lua.Kthura.HasLayer
 
 Get Int BlockW
 	plua W
@@ -548,8 +556,14 @@ Void SaveCompiled(String File,String Storage="Store",String Author="",String Not
 	MyKthura.Save(1,File,"",Storage,Author,Notes)
 End
 
-Void SavePerlientje(String File)
-	MyKthura.Save(2,File)
+Void SavePerlientje(String File,noconfig)
+	MyKthura.Save(2,File,"","","","",noconfig==true)
+End
+
+// Please note. XML is export only! 
+// No reader has been planned!
+Void SaveXML(String File)
+	MyKthura.Save(3,File)
 End
 
 ReadOnly Delegate Font = Lua.Kthura.Font

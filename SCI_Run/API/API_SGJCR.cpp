@@ -22,7 +22,7 @@
 // 	Please note that some references to data like pictures or audio, do not automatically
 // 	fall under this licenses. Mostly this is noted in the respective files.
 // 
-// Version: 26.06.27
+// Version: 26.12.31
 // End License
 
 #include <SlyvString.hpp>
@@ -30,6 +30,7 @@
 #include <SlyvRandom.hpp>
 #include <SlyvTime.hpp>
 #include <SlyvQCol.hpp>
+#include <SlyvDir.hpp>
 
 #include <Statistician.hpp>
 #include <Statistician_SaveJCR6.hpp>
@@ -338,7 +339,12 @@ namespace Scyndi_CI {
 
 	static int API_SGExists(lua_State* L) {
 		//cout << _JT_Dir::Recognize(SaveGameDir() + Lunatic_CheckString(L, 1)) << (_JT_Dir::Recognize(SaveGameDir() + Lunatic_CheckString(L, 1)) != "NONE") << endl;
-		lua_pushboolean(L, _JT_Dir::Recognize(SaveGameDir() + "/" + Lunatic_CheckString(L, 1)) != "NONE");
+        bool ret{false};
+        auto DJE{Lunatic_CheckString(L, 1)};
+        if (IsFile(DJE)) {
+            ret= _JT_Dir::Recognize(SaveGameDir() + "/" + DJE) != "NONE";
+        }
+        lua_pushboolean(L,ret);
 		return 1;
 	}
 

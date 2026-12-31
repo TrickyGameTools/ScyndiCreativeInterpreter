@@ -1,7 +1,7 @@
 // License:
 // 	SCI_Exe/IntLibs/SCI/Graphics.Scyndi
 // 	Scyndi's Creative Interpreter - Graphics linkup
-// 	version: 26.06.27
+// 	version: 26.12.31
 // 
 // 	Copyright (C) 2023, 2024, 2025, 2026 Jeroen P. Broks
 // 
@@ -140,9 +140,9 @@ Class TImage
 	End
 
 
-	Static Var Load(String File, String _Tag="")
+	Static Var Load(String File, String _Tag="",String From="")
 		String RTag 
-		RTag = _LoadImage(File,_Tag)
+		RTag = _LoadImage(File,_Tag,From)
 		Return New TImage(RTag)
 	End
 	
@@ -155,7 +155,7 @@ Class TImage
 		return New TImage(RTag)
 	End
 	
-	Static Var LoadNew(String File,String _Tag)
+	Static Var LoadNew(String File,String _Tag,String _From="")
 		if _Tag==""
 			Lua.error("Tagless TImage.LoadNew request")
 		End
@@ -164,26 +164,26 @@ Class TImage
 		End
 		//Return Self.Load(File,_Tag)
 		String RTag 
-		RTag = _LoadImage(File,_Tag)
+		RTag = _LoadImage(File,_Tag,_From)
 		Return New TImage(RTag)
 	End
 		
 End
 
-Var LoadImage(string File, String Tag="")
-	Return TImage.Load(File,Tag)
+Var LoadImage(string File, String Tag="",String From="")
+	Return TImage.Load(File,Tag,From)
 End
 
-global Var LoadImage(string File, String Tag="")
-	Return TImage.Load(File,Tag)
+global Var LoadImage(string File, String Tag="",String From="")
+	Return TImage.Load(File,Tag,From)
 End
 
-Var LoadNewImage(string File, String Tag) 
-	Return TImage.LoadNew(File,Tag)
+Var LoadNewImage(string File, String Tag,String From="") 
+	Return TImage.LoadNew(File,Tag,From)
 End
 
-global Var LoadNewImage(string File, String Tag) 
-	Return TImage.LoadNew(File,Tag)
+global Var LoadNewImage(string File, String Tag,String From="") 
+	Return TImage.LoadNew(File,Tag,From)
 End
 
 Var ObtainImage(String Tag)

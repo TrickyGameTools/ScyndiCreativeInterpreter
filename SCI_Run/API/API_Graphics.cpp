@@ -22,7 +22,7 @@
 // 	Please note that some references to data like pictures or audio, do not automatically
 // 	fall under this licenses. Mostly this is noted in the respective files.
 // 
-// Version: 26.06.27
+// Version: 26.12.31
 // End License
 
 #include <SlyvString.hpp>
@@ -30,6 +30,7 @@
 
 #include <Lunatic.hpp>
 
+#include "API_JCR6.hpp"
 #include "../SCI_Crash.hpp"
 #include "../SCI_Script.hpp"
 #include "../SCI_Graphics.hpp"
@@ -44,14 +45,19 @@ namespace Scyndi_CI {
 		size_t Untagged{ 0 };
 		auto
 			File{ Lunatic_CheckString(L,1) },
-			Tag{ Lunatic_OptString(L,2,"") };
+            Tag{ Lunatic_OptString(L,2,"") },
+            JCRTag{Lunatic_OptString(L,3,"")};
 		if (!Tag.size()) {
 			Tag = TrSPrintF("***TAG:%08x",Untagged++);
 		} else if (Prefixed(Tag, "*")) {
 			Crash("Tags for LoadImage may not be prefixed with *");
 			return 0;
-		}
-		Img(Tag, File);
+        }
+        if (JCRTag!="") {
+            auto JD{GetFromReg(JCRTag)};
+            Img(Tag,JD,File);
+        } else
+            Img(Tag, File);
 		Lunatic_PushString(L, Tag);
 		return 1;
 	}

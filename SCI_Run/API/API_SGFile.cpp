@@ -22,7 +22,7 @@
 // 	Please note that some references to data like pictures or audio, do not automatically
 // 	fall under this licenses. Mostly this is noted in the respective files.
 // 
-// Version: 26.06.27
+// Version: 26.12.31
 // End License
 
 #include <SlyvDir.hpp>
@@ -100,7 +100,12 @@ namespace Scyndi_CI {
 	}
 
 	static int SG_FileExists(lua_State* L) {
-		lua_pushboolean(L, FileExists(SaveGameDir() + "/" + luaL_checkstring(L, 1)));
+        //lua_pushboolean(L, FileExists(SaveGameDir() + "/" + luaL_checkstring(L, 1)));
+        String SFF{luaL_checkstring(L, 1)};
+        //std::cout << "\x1b[0mDoes savegame file exist?\n";
+        //std::cout << "- Checking dir  "<< SaveGameDir()<<"\n";
+        //std::cout << "- Checking file "<<SFF << "\n";
+        lua_pushboolean(L, IsFile(SaveGameDir() + "/" + SFF));
 		return 1;
 	}
 

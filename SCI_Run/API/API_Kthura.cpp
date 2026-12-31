@@ -22,7 +22,7 @@
 // 	Please note that some references to data like pictures or audio, do not automatically
 // 	fall under this licenses. Mostly this is noted in the respective files.
 // 
-// Version: 26.12.05
+// Version: 26.12.31
 // End License
 
 
@@ -969,12 +969,19 @@ static int API_Kthura_ObjByLabel(lua_State*L) {
         auto
             noconfig{Lunatic_OptBoolean(L,7,false)};
         auto km{GetKthura()};
+        Storage = Storage==""?"Store":Storage;
         switch(T) {
         case AST::Native:
             Kthura_Save(km,File,Prefix,Storage,Author,Notes);
-        case AST::Compiled:
-            Slyvina::Kthura::Compile(km,File,Prefix);
             break;
+        case AST::Compiled: {
+            auto Old{CompileStorage};
+            CompileStorage=Storage;
+            CompileAuthor=Author;
+            CompileNotes=Notes;
+            Slyvina::Kthura::Compile(km,File,Prefix);
+            CompileStorage=Old;
+        } break;
         case AST::Perlientje:
             Slyvina::Kthura::SavePerlientje(km,File,noconfig);
             break;
